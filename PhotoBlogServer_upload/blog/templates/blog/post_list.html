@@ -1,0 +1,31 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}게시물 목록 - Photo Blog{% endblock %}
+
+{% block content %}
+<div class="post-list">
+    <h1>침입자 감지 게시물</h1>
+    {% if posts %}
+        {% for post in posts %}
+        <article class="post-card">
+            {% if post.image %}
+            <div class="post-image">
+                <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            </div>
+            {% endif %}
+            <div class="post-content">
+                <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+                <p class="post-meta">
+                    작성자: {{ post.author.username }} | 
+                    작성일: {{ post.created_date|date:"Y-m-d H:i" }}
+                </p>
+                <p class="post-text">{{ post.text|truncatewords:30 }}</p>
+                <a href="{% url 'post_detail' post.pk %}" class="read-more">자세히 보기 →</a>
+            </div>
+        </article>
+        {% endfor %}
+    {% else %}
+        <p class="no-posts">등록된 게시물이 없습니다.</p>
+    {% endif %}
+</div>
+{% endblock %}

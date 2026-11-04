@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Photo Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'blog/css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{% url 'post_list' %}" class="logo">Photo Blog</a>
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+                    <span class="welcome">안녕하세요, {{ user.username }}님</span>
+                    <a href="{% url 'post_new' %}" class="btn">새 글 작성</a>
+                    <a href="{% url 'logout' %}" class="btn btn-secondary">로그아웃</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn">로그인</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer>
+        <p>Photo Blog Server - Django & YOLO Intruder Detection System</p>
+    </footer>
+</body>
+</html>

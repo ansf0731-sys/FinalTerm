@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}로그인 - Photo Blog{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h1>로그인</h1>
+    <form method="post" class="login-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">사용자 이름:</label>
+            <input type="text" name="username" id="id_username" required>
+        </div>
+        <div class="form-group">
+            <label for="id_password">비밀번호:</label>
+            <input type="password" name="password" id="id_password" required>
+        </div>
+        {% if form.errors %}
+        <div class="error-message">
+            사용자 이름 또는 비밀번호가 올바르지 않습니다.
+        </div>
+        {% endif %}
+        <button type="submit" class="btn">로그인</button>
+    </form>
+</div>
+{% endblock %}

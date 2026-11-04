@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} - Photo Blog{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <h1>{{ post.title }}</h1>
+    <p class="post-meta">
+        작성자: {{ post.author.username }} | 
+        작성일: {{ post.created_date|date:"Y-m-d H:i" }} |
+        공개일: {{ post.published_date|date:"Y-m-d H:i" }}
+    </p>
+    {% if post.image %}
+    <div class="post-image-large">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+    </div>
+    {% endif %}
+    <div class="post-body">
+        {{ post.text|linebreaks }}
+    </div>
+    <div class="post-actions">
+        <a href="{% url 'post_list' %}" class="btn btn-secondary">← 목록으로</a>
+    </div>
+</article>
+{% endblock %}
