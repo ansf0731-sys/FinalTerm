@@ -251,6 +251,7 @@ def run(
 
             # Reset detected array for this frame
             detected = [0 for i in range(len(names))]
+            detected_info = {}  # QODER-ADD: F1 conf/bbox per detected class
 
             if len(det):
                 # Rescale boxes from img_size to im0 size
@@ -268,6 +269,21 @@ def run(
                     confidence = float(conf)
                     detected[c] = 1  # Mark this class as detected
                     confidence_str = f"{confidence:.2f}"
+
+                    # QODER-ADD: F1 keep highest-confidence box per class (normalized xyxy)
+                    x1, y1, x2, y2 = [float(v) for v in xyxy]
+                    img_h, img_w = im0.shape[:2]
+                    prev_info = detected_info.get(c)
+                    if prev_info is None or confidence > prev_info["conf"]:
+                        detected_info[c] = {
+                            "conf": round(confidence, 4),
+                            "bbox": [
+                                round(x1 / img_w, 4),
+                                round(y1 / img_h, 4),
+                                round(x2 / img_w, 4),
+                                round(y2 / img_h, 4),
+                            ],
+                        }
 
                     if save_csv:
                         write_to_csv(p.name, label, confidence_str)
@@ -291,7 +307,7 @@ def run(
                         save_one_box(xyxy, imc, file=save_dir / "crops" / names[c] / f"{p.stem}.jpg", BGR=True)
 
             # Send change detection to server
-            cd.add(names, detected, str(save_dir), im0)
+            cd.add(names, detected, str(save_dir), im0, detected_info)  # QODER-ADD: F1 pass conf/bbox
 
             # Stream results
             im0 = annotator.result()

@@ -2,7 +2,14 @@ import os
 import cv2
 import pathlib
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
+
+try:  # QODER-ADD: F1 realtime publisher (optional, only needs websocket-client)
+    from ws_publisher import WsPublisher
+except Exception:  # pragma: no cover
+    WsPublisher = None
+
+OWNER_TAG = '5799'  # QODER-ADD: F1 assignment requires owner tag 5799 in all test data
 
 
 class ChangeDetection:
@@ -13,6 +20,9 @@ class ChangeDetection:
     token = ''
     title = ''
     text = ''
+    publisher = None  # QODER-ADD: F1
+    _class_name = ''  # QODER-ADD: F1 subject class of current change
+    _info = {}  # QODER-ADD: F1 conf/bbox of current change
 
     def __init__(self, names):
         self.result_prev = [0 for i in range(len(names))]
@@ -27,24 +37,57 @@ class ChangeDetection:
         except Exception as e:
             print(f"[ChangeDetection] Failed to acquire token: {e}")
             self.token = ''
+        if self.token and WsPublisher is not None:  # QODER-ADD: F1 start WS publisher
+            self.publisher = WsPublisher(self.token)
 
-    def add(self, names, detected_current, save_dir, image):
+    def add(self, names, detected_current, save_dir, image, detected_info=None):
         self.title = ''
         self.text = ''
-        change_flag = 0
+        self._class_name = ''  # QODER-ADD: F1
+        self._info = {}  # QODER-ADD: F1
+        changed = []  # QODER-ADD: F1 class indices that changed in this frame
 
         i = 0
         while i < len(self.result_prev):
             if self.result_prev[i] == 0 and detected_current[i] == 1:
-                change_flag = 1
-                self.title = names[i]
-                self.text += names[i] + ", "
+                changed.append(i)  # QODER-ADD: F1
+                self.text += names[i] + ' (' + OWNER_TAG + '), '  # QODER-ADD: F1 owner tag in text
             i += 1
 
         self.result_prev = detected_current[:]
 
-        if change_flag == 1:
+        if changed:  # QODER-ADD: F1 pick the most confident changed class as event subject
+            best_index, best_conf = changed[0], None
+            for index in changed:
+                conf = ((detected_info or {}).get(index) or {}).get('conf')
+                if conf is not None and (best_conf is None or conf > best_conf):
+                    best_index, best_conf = index, conf
+            self._class_name = names[best_index]
+            self._info = (detected_info or {}).get(best_index) or {}
+            self.title = self._class_name + ' [' + OWNER_TAG + ']'  # QODER-ADD: F1 owner tag in title
             self.send(save_dir, image)
+
+    def _publish_event(self, res):  # QODER-ADD: F1 send realtime event after successful upload
+        if self.publisher is None:
+            return
+        try:
+            payload = res.json()
+        except ValueError:
+            payload = {}
+        info = self._info or {}
+        event = {
+            'event': 'change_detected',
+            'image_id': payload.get('id'),
+            'post_id': payload.get('id'),
+            'title': payload.get('title', self.title),
+            'class': self._class_name,
+            'conf': info.get('conf'),
+            'bbox': info.get('bbox'),
+            'image_url': payload.get('image_url'),
+            'owner_tag': OWNER_TAG,
+            'ts': datetime.now(timezone.utc).isoformat(),
+        }
+        self.publisher.publish(event)
 
     def send(self, save_dir, image):
         now = datetime.now()
@@ -82,5 +125,7 @@ class ChangeDetection:
                                 data=data, files=file, headers=headers)
             print(f"[ChangeDetection] Upload result: {res.status_code}")
             file['image'].close()
+            if res.status_code == 201:  # QODER-ADD: F1 notify subscribed clients
+                self._publish_event(res)
         except Exception as e:
             print(f"[ChangeDetection] Upload failed: {e}")
