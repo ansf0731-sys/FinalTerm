@@ -59,13 +59,17 @@ case "${DJANGO_SUPERUSER_PASSWORD}" in change-me|"") echo "!! set a real DJANGO_
 grep -q "REPLACE_ME" <<<"${DJANGO_SECRET_KEY:-}" && { echo "!! DJANGO_SECRET_KEY still a placeholder"; exit 1; }
 echo "    allowed host = ${DJANGO_ALLOWED_HOST}"
 
-echo "[4/6] migrate + collectstatic + superuser"
+echo "[4/6] migrate + collectstatic + superuser + seed 5799"
 cd "${PROJ}"
 python manage.py migrate ${SETTINGS}
 python manage.py collectstatic --noinput ${SETTINGS}
 DJANGO_SUPERUSER_PASSWORD="${DJANGO_SUPERUSER_PASSWORD}" python manage.py createsuperuser --noinput \
   --username "${DJANGO_SUPERUSER_NAME}" --email "${DJANGO_SUPERUSER_EMAIL}" ${SETTINGS} \
   || echo "    (superuser already exists — fine)"
+# QODER-ADD (FN3): db.sqlite3 and media/ are gitignored, so a fresh clone is empty.
+# blog/fixtures/seed_5799.json + seed_5799_media (54 real webcam detections, tag 5799)
+# are committed and this command is idempotent (safe to re-run after every pull).
+python manage.py seed_5799 --author "${DJANGO_SUPERUSER_NAME}" ${SETTINGS}
 python manage.py check ${SETTINGS}
 
 echo "[5/6] smoke test through runserver (PA-only, not the public URL yet)"
@@ -87,7 +91,9 @@ echo "       Media files :  URL /media/   ->  directory ${PROJ}/media/"
 echo "    d) Source code directory must be  ${PROJ}"
 echo "    e) [Reload], then open  https://${DJANGO_ALLOWED_HOST}/api_root/Post/"
 echo
-echo "Seed the hosted DB with your own webcam detections (real data, not bus.jpg):"
+echo "After [Reload], the site already shows the 54 seeded 5799 detections —"
+echo "verify:  curl https://${DJANGO_ALLOWED_HOST}/api_root/Post/?format=json | grep 5799"
+echo "Optional: add NEW detections from your own machine (real data, not bus.jpg):"
 echo "    export PHOTO_BLOG_BASE=https://${DJANGO_ALLOWED_HOST}"
 echo "    export DJANGO_USERNAME=${DJANGO_SUPERUSER_NAME:-admin} DJANGO_PASSWORD='<the password from ~/.finalterm_env>'"
 echo "    cd YOLOv5 && .venv/Scripts/python detect.py --weights yolov5s.pt --source <your webcam clip> --publish"

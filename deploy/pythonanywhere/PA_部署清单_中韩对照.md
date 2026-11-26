@@ -10,7 +10,10 @@ Qoder 已把脚本、WSGI、settings 全部写好 / Qoder가 스크립트·WSGI�
 
 | 파일 | 경로 | 역할 |
 |---|---|---|
-| 一键部署 bash | `deploy/pythonanywhere/pa_deploy.sh` | clone → virtualenv → pip → migrate → collectstatic → superuser → 冒烟测试 |
+| 一键部署 bash | `deploy/pythonanywhere/pa_deploy.sh` | clone → virtualenv → pip → migrate → collectstatic → superuser → **seed 5799** → 冒烟测试 |
+| 种子数据 JSON | `PhotoBlogServer/blog/fixtures/seed_5799.json` | 54 条本人 webcam 检测记录（标题带 `5799`，本地 image_id 6~59，含 created/published 时间） |
+| 种子图片 | `PhotoBlogServer/blog/fixtures/seed_5799_media/posts/2026/11/26/*.jpg` | 上述 54 条对应的真实帧（1.8 MB，随仓库分发；`media/` 本身仍被 .gitignore） |
+| 种子命令 | `PhotoBlogServer/blog/management/commands/seed_5799.py` | 读 JSON + 拷图进 `MEDIA_ROOT`，按 (author,title,image) 幂等；`--dry-run` 可先看计划 |
 | WSGI 内容 | `deploy/pythonanywhere/wsgi_config.py` | 粘贴到 `/var/www/<user>_pythonanywhere_com_wsgi.py` |
 | 生产 settings | `PhotoBlogServer/config/settings_production.py` | DEBUG=False、host 锁定、STATIC_ROOT、绝对 sqlite 路径；**不改** `config/settings.py`（本地演示照旧） |
 | Edge 端可指向线上 | `YOLOv5/changedetection.py` 第 17–20 行 `# QODER-ADD` | `PHOTO_BLOG_BASE` 环境变量覆盖 `HOST`，默认仍是 `http://127.0.0.1:8000` |
@@ -55,13 +58,25 @@ Qoder 已把脚本、WSGI、settings 全部写好 / Qoder가 스크립트·WSGI�
 ## 3. 部署后的验证命令 / 확인 명령（你自己也能跑）
 
 ```bash
-# PA Bash
+# PA Bash —— 脚本跑完（含 seed_5799）后再确认
 curl -s -o /dev/null -w "list(no token) %{http_code}\n" https://<user>.pythonanywhere.com/api_root/Post/
 curl -s -o /dev/null -w "home            %{http_code}\n" https://<user>.pythonanywhere.com/
+# 种子数据自检：应出现 title 里带 5799 的记录（54 条，image_id 6~59）
+curl -s https://<user>.pythonanywhere.com/api_root/Post/?format=json | grep -c 5799
+```
+
+若某次 pull 后想单独补种子（幂等，不会重复）：
+
+```bash
+cd ~/FinalTerm/PhotoBlogServer
+workon finalterm && source ~/.finalterm_env
+python manage.py seed_5799 --author admin --settings=config.settings_production
+# 先看计划不写库：加 --dry-run
 ```
 
 ```powershell
-# 你本机 Windows PowerShell —— 用真实 webcam 片段给线上库灌数据（不是 bus.jpg）
+# 你本机 Windows PowerShell —— 可选：再给线上库追加"新的"webcam 检测（不是 bus.jpg）
+# 注意：54 条历史检测已由 seed_5799 灌好，这步只是演示 Edge→线上 Service 的实时链路
 $env:PHOTO_BLOG_BASE = "https://<user>.pythonanywhere.com"
 $env:DJANGO_USERNAME = "admin"; $env:DJANGO_PASSWORD = "<~/.finalterm_env里的密码>"
 cd F:\SEC\IntruderDetection\YOLOv5
@@ -79,7 +94,7 @@ Android 端要连线上：`PhotoViewer/app/src/main/java/com/example/photoviewer
 
 1. **F1 实时 WebSocket 中继不能上 PA 免费版**：`notify/ws_server.py` 是常驻进程并监听 8765 端口；PA free 不允许开额外端口、也不允许 always-on 进程。所以线上环境走的是客户端本来就实现的 **30 秒 REST 轮询兜底**（`MainActivity.kt:30-35`），实时高亮/低延迟数字（1.0ms 级）来自本地联调演示，已由演示视频与举证截图证明。
 2. **F2 AI 检索问答不部署**：依赖本机 Ollama(gemma3) + Streamlit(8501)，PA free 既不能常驻也不能装本地大模型。线上只部署 Service 层（Django + DRF）。
-3. **数据库仍是 SQLite**（作业要求），`db.sqlite3` 与 `media/` 被 `.gitignore` 排除 → PA 上是干净库，必须按第 3 节重新跑一次上传，线上才有你自己的 webcam 图片。
+3. **数据库仍是 SQLite**（作业要求），`db.sqlite3` 与 `media/` 被 `.gitignore` 排除 → PA 上是干净库。因此仓库**随带** `blog/fixtures/seed_5799.json` + 54 张 JPEG（1.8 MB），`pa_deploy.sh` 第 4 步会自动跑 `manage.py seed_5799` 把它们灌进线上库并拷进 `media/`；幂等，可重复执行。这样线上无需再跑一次 Edge 上传也有本人 webcam 数据。
 4. **免费档每天要续命**：Web 标签里的 "Run until 30 days" 按钮每天要点（或每天 Reload 一次），**截止日前保持在线**，否则 URL 变 403/停用。
 5. 域名以实际 PA 用户名为准（当前窗口显示是 `ansf`）；`ALLOWED_HOSTS` 由 `DJANGO_ALLOWED_HOST` 注入，不要写死。
 

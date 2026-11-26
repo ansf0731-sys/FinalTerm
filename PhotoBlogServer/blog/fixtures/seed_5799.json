@@ -1,0 +1,389 @@
+{
+  "note": "Real webcam detections recorded on 2026-11-26 (Windows webcam clips webcam_start.mp4 / webcam_return.mp4, YOLOv5s conf 0.5, vid-stride 4). Titles carry the owner tag '5799'. Loaded by `python manage.py seed_5799`.",
+  "author_username": "admin",
+  "local_image_ids": [
+    6,
+    59
+  ],
+  "count": 54,
+  "posts": [
+    {
+      "title": "tie [5799]",
+      "text": "person (5799), tie (5799),",
+      "image": "posts/2026/11/26/17-49-30-488533.jpg",
+      "created_date": "2026-11-26T08:49:30.542533+00:00",
+      "published_date": "2026-11-26T08:49:30.540534+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), tie (5799),",
+      "image": "posts/2026/11/26/17-49-59-354836.jpg",
+      "created_date": "2026-11-26T08:49:59.363559+00:00",
+      "published_date": "2026-11-26T08:49:59.360860+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/17-52-52-898266.jpg",
+      "created_date": "2026-11-26T08:52:52.910408+00:00",
+      "published_date": "2026-11-26T08:52:52.909408+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/17-54-4-164425.jpg",
+      "created_date": "2026-11-26T08:54:04.173425+00:00",
+      "published_date": "2026-11-26T08:54:04.172425+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), tie (5799),",
+      "image": "posts/2026/11/26/17-54-34-999470.jpg",
+      "created_date": "2026-11-26T08:54:35.008974+00:00",
+      "published_date": "2026-11-26T08:54:35.007971+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-22-53-732791.jpg",
+      "created_date": "2026-11-26T09:22:53.777852+00:00",
+      "published_date": "2026-11-26T09:22:53.776852+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-25-13-195873.jpg",
+      "created_date": "2026-11-26T09:25:13.206383+00:00",
+      "published_date": "2026-11-26T09:25:13.205384+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-25-48-418658.jpg",
+      "created_date": "2026-11-26T09:25:48.429658+00:00",
+      "published_date": "2026-11-26T09:25:48.428658+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-26-37-994558.jpg",
+      "created_date": "2026-11-26T09:26:38.006065+00:00",
+      "published_date": "2026-11-26T09:26:38.005066+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-29-6-327816.jpg",
+      "created_date": "2026-11-26T09:29:06.337815+00:00",
+      "published_date": "2026-11-26T09:29:06.336815+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-31-21-866951.jpg",
+      "created_date": "2026-11-26T09:31:21.877458+00:00",
+      "published_date": "2026-11-26T09:31:21.875458+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-42-28-246615.jpg",
+      "created_date": "2026-11-26T09:42:28.292635+00:00",
+      "published_date": "2026-11-26T09:42:28.291635+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-52-53-219684.jpg",
+      "created_date": "2026-11-26T09:52:53.265204+00:00",
+      "published_date": "2026-11-26T09:52:53.264204+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-53-38-245216.jpg",
+      "created_date": "2026-11-26T09:53:38.255721+00:00",
+      "published_date": "2026-11-26T09:53:38.254721+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-57-23-548732.jpg",
+      "created_date": "2026-11-26T09:57:23.558243+00:00",
+      "published_date": "2026-11-26T09:57:23.557239+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799), bus (5799),",
+      "image": "posts/2026/11/26/18-58-1-51379.jpg",
+      "created_date": "2026-11-26T09:58:01.060886+00:00",
+      "published_date": "2026-11-26T09:58:01.059886+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-2-51-578441.jpg",
+      "created_date": "2026-11-26T11:02:51.591455+00:00",
+      "published_date": "2026-11-26T11:02:51.590456+00:00"
+    },
+    {
+      "title": "suitcase [5799]",
+      "text": "suitcase (5799),",
+      "image": "posts/2026/11/26/20-2-52-504551.jpg",
+      "created_date": "2026-11-26T11:02:52.516062+00:00",
+      "published_date": "2026-11-26T11:02:52.515062+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-2-52-572596.jpg",
+      "created_date": "2026-11-26T11:02:52.584101+00:00",
+      "published_date": "2026-11-26T11:02:52.583102+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-2-52-745206.jpg",
+      "created_date": "2026-11-26T11:02:52.756711+00:00",
+      "published_date": "2026-11-26T11:02:52.754711+00:00"
+    },
+    {
+      "title": "chair [5799]",
+      "text": "chair (5799),",
+      "image": "posts/2026/11/26/20-2-53-87524.jpg",
+      "created_date": "2026-11-26T11:02:53.097540+00:00",
+      "published_date": "2026-11-26T11:02:53.096535+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-2-53-207130.jpg",
+      "created_date": "2026-11-26T11:02:53.219636+00:00",
+      "published_date": "2026-11-26T11:02:53.218637+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-4-57-467264.jpg",
+      "created_date": "2026-11-26T11:04:57.479771+00:00",
+      "published_date": "2026-11-26T11:04:57.478771+00:00"
+    },
+    {
+      "title": "suitcase [5799]",
+      "text": "suitcase (5799),",
+      "image": "posts/2026/11/26/20-4-58-472137.jpg",
+      "created_date": "2026-11-26T11:04:58.482645+00:00",
+      "published_date": "2026-11-26T11:04:58.481644+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-4-58-547288.jpg",
+      "created_date": "2026-11-26T11:04:58.560795+00:00",
+      "published_date": "2026-11-26T11:04:58.559796+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-4-58-739972.jpg",
+      "created_date": "2026-11-26T11:04:58.752480+00:00",
+      "published_date": "2026-11-26T11:04:58.750480+00:00"
+    },
+    {
+      "title": "chair [5799]",
+      "text": "chair (5799),",
+      "image": "posts/2026/11/26/20-4-59-123544.jpg",
+      "created_date": "2026-11-26T11:04:59.135052+00:00",
+      "published_date": "2026-11-26T11:04:59.134052+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-4-59-265661.jpg",
+      "created_date": "2026-11-26T11:04:59.277171+00:00",
+      "published_date": "2026-11-26T11:04:59.276168+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-5-37-550849.jpg",
+      "created_date": "2026-11-26T11:05:37.564861+00:00",
+      "published_date": "2026-11-26T11:05:37.562858+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-5-37-890204.jpg",
+      "created_date": "2026-11-26T11:05:37.904713+00:00",
+      "published_date": "2026-11-26T11:05:37.903713+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-5-38-277753.jpg",
+      "created_date": "2026-11-26T11:05:38.290257+00:00",
+      "published_date": "2026-11-26T11:05:38.289754+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-5-38-661256.jpg",
+      "created_date": "2026-11-26T11:05:38.672758+00:00",
+      "published_date": "2026-11-26T11:05:38.671256+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-5-39-113281.jpg",
+      "created_date": "2026-11-26T11:05:39.125789+00:00",
+      "published_date": "2026-11-26T11:05:39.124789+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-8-42-778692.jpg",
+      "created_date": "2026-11-26T11:08:42.789705+00:00",
+      "published_date": "2026-11-26T11:08:42.788705+00:00"
+    },
+    {
+      "title": "suitcase [5799]",
+      "text": "suitcase (5799),",
+      "image": "posts/2026/11/26/20-8-43-764430.jpg",
+      "created_date": "2026-11-26T11:08:43.776944+00:00",
+      "published_date": "2026-11-26T11:08:43.774943+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-8-43-840542.jpg",
+      "created_date": "2026-11-26T11:08:43.852587+00:00",
+      "published_date": "2026-11-26T11:08:43.851588+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-8-44-34834.jpg",
+      "created_date": "2026-11-26T11:08:44.045835+00:00",
+      "published_date": "2026-11-26T11:08:44.044835+00:00"
+    },
+    {
+      "title": "chair [5799]",
+      "text": "chair (5799),",
+      "image": "posts/2026/11/26/20-8-44-407202.jpg",
+      "created_date": "2026-11-26T11:08:44.419720+00:00",
+      "published_date": "2026-11-26T11:08:44.417721+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-8-44-541833.jpg",
+      "created_date": "2026-11-26T11:08:44.554351+00:00",
+      "published_date": "2026-11-26T11:08:44.553350+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-9-21-987377.jpg",
+      "created_date": "2026-11-26T11:09:22.000810+00:00",
+      "published_date": "2026-11-26T11:09:21.999811+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-9-22-336521.jpg",
+      "created_date": "2026-11-26T11:09:22.348068+00:00",
+      "published_date": "2026-11-26T11:09:22.347065+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-9-22-741916.jpg",
+      "created_date": "2026-11-26T11:09:22.753421+00:00",
+      "published_date": "2026-11-26T11:09:22.752420+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-9-23-131698.jpg",
+      "created_date": "2026-11-26T11:09:23.143700+00:00",
+      "published_date": "2026-11-26T11:09:23.141700+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-9-23-568188.jpg",
+      "created_date": "2026-11-26T11:09:23.580697+00:00",
+      "published_date": "2026-11-26T11:09:23.579191+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-12-25-731970.jpg",
+      "created_date": "2026-11-26T11:12:25.742987+00:00",
+      "published_date": "2026-11-26T11:12:25.741987+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-12-26-71687.jpg",
+      "created_date": "2026-11-26T11:12:26.082198+00:00",
+      "published_date": "2026-11-26T11:12:26.081199+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-12-26-473203.jpg",
+      "created_date": "2026-11-26T11:12:26.484208+00:00",
+      "published_date": "2026-11-26T11:12:26.483208+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-12-26-848441.jpg",
+      "created_date": "2026-11-26T11:12:26.859975+00:00",
+      "published_date": "2026-11-26T11:12:26.858974+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-12-28-54122.jpg",
+      "created_date": "2026-11-26T11:12:28.064630+00:00",
+      "published_date": "2026-11-26T11:12:28.063630+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-17-0-289918.jpg",
+      "created_date": "2026-11-26T11:17:00.301426+00:00",
+      "published_date": "2026-11-26T11:17:00.300426+00:00"
+    },
+    {
+      "title": "person [5799]",
+      "text": "person (5799),",
+      "image": "posts/2026/11/26/20-17-0-605263.jpg",
+      "created_date": "2026-11-26T11:17:00.617468+00:00",
+      "published_date": "2026-11-26T11:17:00.615468+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-17-0-979550.jpg",
+      "created_date": "2026-11-26T11:17:00.991558+00:00",
+      "published_date": "2026-11-26T11:17:00.990567+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-17-1-335873.jpg",
+      "created_date": "2026-11-26T11:17:01.346379+00:00",
+      "published_date": "2026-11-26T11:17:01.345375+00:00"
+    },
+    {
+      "title": "handbag [5799]",
+      "text": "handbag (5799),",
+      "image": "posts/2026/11/26/20-17-1-737052.jpg",
+      "created_date": "2026-11-26T11:17:01.747559+00:00",
+      "published_date": "2026-11-26T11:17:01.747559+00:00"
+    }
+  ]
+}

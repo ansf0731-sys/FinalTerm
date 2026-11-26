@@ -50,6 +50,8 @@ cd ai && ./.venv/Scripts/streamlit.exe run app.py
 `DJANGO_SETTINGS_MODULE=config.settings_production`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOST`,
 `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_MEDIA_ROOT`, `DJANGO_SQLITE_PATH`, `DJANGO_LOG_LEVEL`.
 배포 절차와 스크립트는 `deploy/pythonanywhere/`(WS 릴레이·Streamlit·Ollama는 무료 티어 제한으로 미호스팅 → 앱은 30초 폴링 폴백).
+호스팅 DB 시딩은 저장소에 동봉된 실측 데이터로 재현한다: `python manage.py seed_5799`
+(`blog/fixtures/seed_5799.json` + `seed_5799_media/` 54장, 제목 태그 `5799`, 멱등 — `pa_deploy.sh` 4단계에서 자동 실행).
 
 | 제출 항목 | 값 |
 | --- | --- |
