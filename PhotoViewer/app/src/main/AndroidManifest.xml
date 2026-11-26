@@ -27,6 +27,10 @@
         <activity
             android:name=".PostDetailActivity"
             android:exported="false" />
+        <!-- QODER-ADD: F2 AI search chatbot (Streamlit in WebView) -->
+        <activity
+            android:name=".ChatbotActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
