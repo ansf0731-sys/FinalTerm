@@ -33,7 +33,7 @@ class ChangeDetection:
             })
             res.raise_for_status()
             self.token = res.json()['token']
-            print(f"[ChangeDetection] Token acquired: {self.token[:20]}...")
+            print("[ChangeDetection] Token acquired: **** (masked)")
         except Exception as e:
             print(f"[ChangeDetection] Failed to acquire token: {e}")
             self.token = ''
