@@ -14,7 +14,10 @@ OWNER_TAG = '5799'  # QODER-ADD: F1 assignment requires owner tag 5799 in all te
 
 class ChangeDetection:
     result_prev = []
-    HOST = 'http://127.0.0.1:8000'
+    # QODER-ADD (FN3): base URL is env-overridable so the same edge code can upload to
+    # the local demo (default) or the hosted PythonAnywhere service without a code edit.
+    # Only the variable NAME is documented; no credentials live in this file.
+    HOST = os.environ.get('PHOTO_BLOG_BASE', 'http://127.0.0.1:8000').rstrip('/')
     username = os.environ.get('DJANGO_USERNAME', 'admin')
     password = os.environ.get('DJANGO_PASSWORD', 'password')
     token = ''
