@@ -94,3 +94,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+# QODER-ADD (FN3): keep packet captures and PA secrets out of any submission
+*.pcap
+*.pcapng
+.finalterm_env
