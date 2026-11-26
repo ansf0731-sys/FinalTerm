@@ -1,6 +1,7 @@
 package com.example.photoviewer
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -10,6 +11,9 @@ class PostAdapter(
     private val posts: List<Post>,
     private val onItemClick: (Post) -> Unit
 ) : RecyclerView.Adapter<PostAdapter.PostViewHolder>() {
+
+    // QODER-ADD: F1 post id to highlight when its realtime event arrives
+    var highlightPostId: Int? = null
 
     inner class PostViewHolder(val binding: ItemPostBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(post: Post) {
@@ -23,10 +27,19 @@ class PostAdapter(
                     .load(post.image_url)
                     .centerCrop()
                     .into(binding.ivImage)
-                binding.ivImage.visibility = android.view.View.VISIBLE
+                binding.ivImage.visibility = View.VISIBLE
             } else {
-                binding.ivImage.visibility = android.view.View.GONE
+                binding.ivImage.visibility = View.GONE
             }
+
+            // QODER-ADD: F1 red stroke for the post just pushed over WebSocket
+            val highlighted = post.id == highlightPostId
+            binding.root.strokeWidth = if (highlighted) {
+                (4 * binding.root.resources.displayMetrics.density).toInt()
+            } else {
+                0
+            }
+            binding.root.strokeColor = if (highlighted) 0xFFFF3B30.toInt() else 0x00000000
 
             binding.root.setOnClickListener {
                 onItemClick(post)
