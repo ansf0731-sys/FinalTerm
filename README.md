@@ -21,6 +21,30 @@
    USB/WebCam              SQLite DB + Media              Mobile Device
 ```
 
+<!-- QODER-ADD: F1/F2 확장 기능 안내. 원본 구조/내용은 수정하지 않고 아래 링크만 추가. -->
+## F1/F2 확장 기능 (QODER-ADD)
+
+- **F1 실시간 Change Detection 알림(WebSocket)**: [F1_README.md](F1_README.md)
+- **F2 AI 이미지 블로그 검색 챗봇(Streamlit + LangChain + Ollama)**: [ai/README.md](ai/README.md)
+
+```bash
+# 1) Django (Python 3.12 venv 로 재구성)
+cd PhotoBlogServer && ./.venv/Scripts/python.exe manage.py runserver 0.0.0.0:8000
+
+# 2) F1 WebSocket 중계 (새 터미널, 기본 ws://0.0.0.0:8765)
+cd PhotoBlogServer && ./.venv/Scripts/python.exe notify/ws_server.py
+
+# 3) F2 Streamlit 챗봇 (새 터미널, 기본 http://0.0.0.0:8501)
+cd ai && ./.venv/Scripts/streamlit.exe run app.py
+
+# 4) Edge / Android 는 기존 실행 방법과 동일 (상세: F1_README.md §4)
+```
+
+환경 변수는 **이름만** 정의한다(값은 로컬에서 설정): `WS_HOST`, `WS_PORT`, `F1_WS_URL`,
+`DJANGO_USERNAME`, `DJANGO_PASSWORD`, `F1_USERNAME`, `F1_PASSWORD`(Android `local.properties`),
+`F2_CHAT_URL`(Android `local.properties`), `OLLAMA_MODEL`, `OLLAMA_BASE_URL`,
+`PHOTOBLOG_DB`, `PHOTOBLOG_MEDIA_BASE`.
+
 ## 폴더 구조
 
 ```
