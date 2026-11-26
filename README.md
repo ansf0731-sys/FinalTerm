@@ -45,6 +45,19 @@ cd ai && ./.venv/Scripts/streamlit.exe run app.py
 `F2_CHAT_URL`(Android `local.properties`), `OLLAMA_MODEL`, `OLLAMA_BASE_URL`,
 `PHOTOBLOG_DB`, `PHOTOBLOG_MEDIA_BASE`.
 
+<!-- QODER-ADD (FN3): 호스팅/제출 정보 — 엣지 업로드 대상과 프로덕션 오버레이의 변수 이름만 추가 기재. -->
+추가(호스팅·제출 준비용, 값은 적지 않음): `PHOTO_BLOG_BASE`(엣지가 업로드할 Service base URL, 기본 `http://127.0.0.1:8000`),
+`DJANGO_SETTINGS_MODULE=config.settings_production`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOST`,
+`DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_MEDIA_ROOT`, `DJANGO_SQLITE_PATH`, `DJANGO_LOG_LEVEL`.
+배포 절차와 스크립트는 `deploy/pythonanywhere/`(WS 릴레이·Streamlit·Ollama는 무료 티어 제한으로 미호스팅 → 앱은 30초 폴링 폴백).
+
+| 제출 항목 | 값 |
+| --- | --- |
+| 서비스 URL | https://ansf.pythonanywhere.com |
+| 소스코드 | https://github.com/ansf0731-sys/FinalTerm (branch `main`) |
+| 조회용 계정 | 제출 패키지 `url.txt` 참조(admin 비밀번호·DRF 토큰은 저장소에 없음, 토큰은 제출 직전 재발급) |
+| 증빙 | 최종 보고서 PPT에 데모 영상 임베드, 원본 mp4/캡처는 제출 폴더 `증빙_evidence/` |
+
 ## 폴더 구조
 
 ```
