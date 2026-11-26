@@ -1,0 +1,11 @@
+# QODER-ADD: allow the Android WebView (http://10.0.2.2:8501) to open the Streamlit websocket.
+# Local demo only; do not use these settings on a public deployment.
+[server]
+address = "0.0.0.0"
+port = 8501
+headless = true
+enableCORS = false
+enableXsrfProtection = false
+
+[browser]
+gatherUsageStats = false
