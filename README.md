@@ -57,7 +57,8 @@ cd ai && ./.venv/Scripts/streamlit.exe run app.py
 | --- | --- |
 | 서비스 URL | https://ansf.pythonanywhere.com |
 | 소스코드 | https://github.com/ansf0731-sys/FinalTerm (branch `main`) |
-| 조회용 계정 | 제출 패키지 `url.txt` 참조(admin 비밀번호·DRF 토큰은 저장소에 없음, 토큰은 제출 직전 재발급) |
+| 최종 발표 자료 | [FinalTerm. 보고서_GUOYANRONG2020105799.pptx](<FinalTerm. 보고서_GUOYANRONG2020105799.pptx>) |
+| 조회용 계정 | 제출 패키지 `url.txt` 참조(비밀번호·DRF 토큰은 저장소에 없음, 토큰은 제출 직전 재발급) |
 | 증빙 | 최종 보고서 PPT에 데모 영상 임베드, 원본 mp4/캡처는 제출 폴더 `증빙_evidence/` |
 
 ## 폴더 구조
@@ -135,7 +136,7 @@ pip install -r requirements.txt
 python manage.py makemigrations
 python manage.py migrate
 
-# 슈퍼유저 생성 (이미 생성됨: admin/password)
+# 슈퍼유저 생성 (비밀번호는 로컬/PA 환경에서만 설정하고 저장소에 기록하지 않음)
 python manage.py createsuperuser
 
 # 서버 실행
@@ -167,11 +168,11 @@ python detect.py --source 0
 python detect.py --source path/to/video.mp4
 ```
 
-**중요:** `changedetection.py` 파일에서 서버 주소 확인
+**중요:** `changedetection.py`는 자격증명을 환경 변수에서만 읽습니다(값은 저장소에 기록하지 않음).
 ```python
-HOST = 'http://127.0.0.1:8000'  # Django 서버 주소
-username = 'admin'
-password = 'password'
+HOST = os.environ['PHOTO_BLOG_BASE']       # 예: http://127.0.0.1:8000
+username = os.environ['DJANGO_USERNAME']
+password = os.environ['DJANGO_PASSWORD']
 ```
 
 ### 3. PhotoViewer (Android 앱) 빌드
