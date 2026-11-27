@@ -18,8 +18,9 @@ class ChangeDetection:
     # the local demo (default) or the hosted PythonAnywhere service without a code edit.
     # Only the variable NAME is documented; no credentials live in this file.
     HOST = os.environ.get('PHOTO_BLOG_BASE', 'http://127.0.0.1:8000').rstrip('/')
-    username = os.environ.get('DJANGO_USERNAME', 'admin')
-    password = os.environ.get('DJANGO_PASSWORD', 'password')
+    # QODER-ADD (security): no default account/password in a public repository.
+    username = os.environ.get('DJANGO_USERNAME', '')
+    password = os.environ.get('DJANGO_PASSWORD', '')
     token = ''
     title = ''
     text = ''
@@ -29,17 +30,22 @@ class ChangeDetection:
 
     def __init__(self, names):
         self.result_prev = [0 for i in range(len(names))]
-        try:
-            res = requests.post(self.HOST + '/api-token-auth/', {
-                'username': self.username,
-                'password': self.password,
-            })
-            res.raise_for_status()
-            self.token = res.json()['token']
-            print("[ChangeDetection] Token acquired: **** (masked)")
-        except Exception as e:
-            print(f"[ChangeDetection] Failed to acquire token: {e}")
+        # QODER-ADD (security): only authenticate when explicit env credentials exist.
+        if not self.username or not self.password:
+            print("[ChangeDetection] DJANGO_USERNAME/DJANGO_PASSWORD not set; token auth skipped")
             self.token = ''
+        else:
+            try:
+                res = requests.post(self.HOST + '/api-token-auth/', {
+                    'username': self.username,
+                    'password': self.password,
+                })
+                res.raise_for_status()
+                self.token = res.json()['token']
+                print("[ChangeDetection] Token acquired: **** (masked)")
+            except Exception as e:
+                print(f"[ChangeDetection] Failed to acquire token: {e}")
+                self.token = ''
         if self.token and WsPublisher is not None:  # QODER-ADD: F1 start WS publisher
             self.publisher = WsPublisher(self.token)
 

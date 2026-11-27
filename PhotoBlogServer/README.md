@@ -50,7 +50,7 @@ python manage.py runserver
 
 ## 기본 계정
 
-- 관리자: admin / password
+- 관리자: 로컬에서 생성한 계정 (비밀번호는 저장소에 기록하지 않음)
 
 ## 기술 스택
 

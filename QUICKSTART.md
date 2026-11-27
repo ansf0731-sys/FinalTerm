@@ -26,7 +26,7 @@ python manage.py runserver
 ✅ 서버가 실행되었습니다: http://127.0.0.1:8000/
 
 **로그인 정보:**
-- 관리자: admin / password
+- 관리자: 로컬에서 생성한 계정(비밀번호는 저장소에 기록하지 않음)
 - 웹 인터페이스: http://127.0.0.1:8000/
 - API: http://127.0.0.1:8000/api_root/Post/
 
@@ -114,10 +114,10 @@ YOLOv5 터미널에서 다음 메시지 확인:
 ### "Token acquired" 메시지가 나오지 않는 경우
 
 1. Django 서버가 실행 중인지 확인
-2. `changedetection.py` 파일의 인증 정보 확인:
+2. `changedetection.py`가 읽는 환경 변수 확인(값은 셸/`local.properties`에만 보관):
 ```python
-username = 'admin'
-password = 'password'
+username = os.environ['DJANGO_USERNAME']
+password = os.environ['DJANGO_PASSWORD']
 ```
 
 ### "Upload result: 403" 에러가 발생하는 경우

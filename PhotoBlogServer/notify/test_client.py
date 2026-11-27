@@ -6,12 +6,13 @@ Run (from PhotoBlogServer, Python 3.12 venv):
 Options:
     --url      WebSocket relay address (default ws://127.0.0.1:8765)
     --http     Django base URL used to obtain a token (default http://127.0.0.1:8000)
-    --username / --password   credentials for token auth (default admin/password)
+    --username / --password   credentials for token auth (or DJANGO_USERNAME/DJANGO_PASSWORD)
     --timeout  seconds to keep listening (default 30, 0 = forever)
 """
 import argparse
 import asyncio
 import json
+import os
 from datetime import datetime
 
 import requests
@@ -78,10 +79,13 @@ def main():
     parser = argparse.ArgumentParser(description="F1 WebSocket verification client")
     parser.add_argument("--url", default="ws://127.0.0.1:8765")
     parser.add_argument("--http", default="http://127.0.0.1:8000")
-    parser.add_argument("--username", default="admin")
-    parser.add_argument("--password", default="password")
+    # QODER-ADD (security): credentials come from flags or env, never hardcoded defaults.
+    parser.add_argument("--username", default=os.environ.get("DJANGO_USERNAME", ""))
+    parser.add_argument("--password", default=os.environ.get("DJANGO_PASSWORD", ""))
     parser.add_argument("--timeout", type=float, default=30)
     args = parser.parse_args()
+    if not args.username or not args.password:
+        parser.error("set --username/--password or DJANGO_USERNAME/DJANGO_PASSWORD")
 
     token = fetch_token(args.http, args.username, args.password)
     try:

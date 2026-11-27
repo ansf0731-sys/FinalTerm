@@ -82,12 +82,12 @@ COCO 데이터셋 기준: person, bicycle, car, motorcycle, airplane, bus, train
 
 ## 서버 설정
 
-`changedetection.py`에서 서버 정보 수정:
+`changedetection.py`는 서버 정보를 환경 변수에서 읽습니다(값은 저장소에 기록하지 않음):
 
 ```python
-HOST = 'http://127.0.0.1:8000'  # Django 서버 주소
-username = 'admin'               # 서버 사용자명
-password = 'password'            # 서버 비밀번호
+HOST = os.environ['PHOTO_BLOG_BASE']       # 예: http://127.0.0.1:8000
+username = os.environ['DJANGO_USERNAME']   # 서버 사용자명
+password = os.environ['DJANGO_PASSWORD']   # 서버 비밀번호 (로컬에서만 설정)
 ```
 
 ## 기술 스택
